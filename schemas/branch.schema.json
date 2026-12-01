@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/prakashjpn1-star/strataledger/refs/heads/main/schemas/branch.schema.json",
+  "title": "StrataLedger branch",
+  "description": "Review selections are independent between branches. All referenced observations/assertions must exist at the frozen watermark.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "branch_revision_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "branch_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "revision": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)$"
+    },
+    "predecessor_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "evidence_watermark": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)$"
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "assertion_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "disposition": {
+            "enum": [
+              "ACCEPTED",
+              "REJECTED",
+              "UNRESOLVED"
+            ]
+          },
+          "reviewer_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 1000000
+          }
+        },
+        "required": [
+          "assertion_id",
+          "disposition",
+          "reviewer_id",
+          "reason"
+        ]
+      },
+      "maxItems": 100000,
+      "minItems": 0,
+      "uniqueItems": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "branch_revision_id",
+    "branch_id",
+    "revision",
+    "predecessor_id",
+    "evidence_watermark",
+    "decisions"
+  ]
+}

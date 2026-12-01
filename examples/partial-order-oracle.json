@@ -1,0 +1,39 @@
+{
+  "kind": "HAND_DERIVED_EXPECTATION",
+  "branch_revision_id": "field-order-r1",
+  "status": "CONSISTENT",
+  "phase_groups": [
+    [
+      "courtyard"
+    ],
+    [
+      "drain"
+    ],
+    [
+      "threshold"
+    ]
+  ],
+  "before_pairs": [
+    [
+      "courtyard",
+      "drain"
+    ],
+    [
+      "threshold",
+      "drain"
+    ]
+  ],
+  "incomparable_pairs": [
+    [
+      "courtyard",
+      "threshold"
+    ]
+  ],
+  "explanation_ids": [
+    "edge-threshold-drain",
+    "edge-courtyard-drain"
+  ],
+  "unresolved_ids": [
+    "courtyard-threshold-unknown"
+  ]
+}

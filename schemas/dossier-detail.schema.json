@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/prakashjpn1-star/strataledger/refs/heads/main/schemas/dossier-detail.schema.json",
+  "title": "StrataLedger dossier-detail",
+  "description": "Pinned dossier provenance sufficient to reproduce alias and chronology views offline.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "dossier_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "branch": {
+      "$ref": "branch.schema.json"
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "$ref": "observation.schema.json"
+      },
+      "maxItems": 20000,
+      "minItems": 0,
+      "uniqueItems": false
+    },
+    "assertions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "assertion_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "author_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "left_context": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "right_context": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "relation": {
+            "enum": [
+              "BEFORE",
+              "SAME_PHASE",
+              "UNKNOWN"
+            ]
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+            },
+            "maxItems": 100,
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "rationale": {
+            "type": "string",
+            "maxLength": 1000000
+          }
+        },
+        "required": [
+          "assertion_id",
+          "author_id",
+          "left_context",
+          "right_context",
+          "relation",
+          "evidence_ids",
+          "rationale"
+        ]
+      },
+      "maxItems": 100000,
+      "minItems": 0,
+      "uniqueItems": false
+    },
+    "alias_records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "alias_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "source_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "canonical_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 1000000
+          }
+        },
+        "required": [
+          "alias_id",
+          "source_id",
+          "canonical_id",
+          "reason"
+        ]
+      },
+      "maxItems": 100000,
+      "minItems": 0,
+      "uniqueItems": false
+    },
+    "quotient_edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "from_phase": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "to_phase": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "assertion_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+            },
+            "maxItems": 100000,
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "from_phase",
+          "to_phase",
+          "assertion_ids"
+        ]
+      },
+      "maxItems": 100000,
+      "minItems": 0,
+      "uniqueItems": false
+    },
+    "unresolved_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+      },
+      "maxItems": 100000,
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "attachment_sha256s": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$"
+      },
+      "maxItems": 100000,
+      "minItems": 0,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schema_version",
+    "dossier_id",
+    "branch",
+    "observations",
+    "assertions",
+    "alias_records",
+    "quotient_edges",
+    "unresolved_ids",
+    "attachment_sha256s"
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/prakashjpn1-star/strataledger/refs/heads/main/schemas/chronology-oracle.schema.json",
+  "title": "StrataLedger chronology-oracle",
+  "description": "Small-case expected graph outcome. Full-scale storage uses indexed adjacency and queryable reachability rather than a dense all-pairs array.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "const": "HAND_DERIVED_EXPECTATION"
+    },
+    "branch_revision_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "status": {
+      "enum": [
+        "CONSISTENT",
+        "CONTRADICTORY"
+      ]
+    },
+    "phase_groups": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "maxItems": 20000,
+        "minItems": 1,
+        "uniqueItems": true
+      },
+      "maxItems": 20000,
+      "minItems": 0,
+      "uniqueItems": false
+    },
+    "before_pairs": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "maxItems": 2,
+        "minItems": 2,
+        "uniqueItems": false
+      },
+      "maxItems": 100000,
+      "minItems": 0,
+      "uniqueItems": false
+    },
+    "incomparable_pairs": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "maxItems": 2,
+        "minItems": 2,
+        "uniqueItems": false
+      },
+      "maxItems": 100000,
+      "minItems": 0,
+      "uniqueItems": false
+    },
+    "explanation_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+      },
+      "maxItems": 100000,
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "unresolved_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+      },
+      "maxItems": 100000,
+      "minItems": 0,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "kind",
+    "branch_revision_id",
+    "status",
+    "phase_groups",
+    "before_pairs",
+    "incomparable_pairs",
+    "explanation_ids",
+    "unresolved_ids"
+  ]
+}

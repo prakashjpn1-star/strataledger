@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "observation_id": "threshold-obs-r1",
+  "context_id": "threshold",
+  "area_id": "courtyard-east",
+  "revision": "1",
+  "supersedes_id": null,
+  "summary": "A narrow brick threshold joins the fictional courtyard and path.",
+  "position": {
+    "x_mm": "1200",
+    "y_mm": "-340",
+    "datum_id": "field-grid-01"
+  },
+  "attachments": [],
+  "finds": [
+    {
+      "find_id": "fired-tile-01",
+      "temporary_label": "tray-b-04",
+      "manufactured_description": "Invented manufactured fired tile fragment."
+    }
+  ]
+}

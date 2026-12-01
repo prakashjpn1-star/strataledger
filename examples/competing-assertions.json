@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "assertions": [
+    {
+      "assertion_id": "edge-threshold-drain",
+      "author_id": "researcher-deepa",
+      "left_context": "threshold",
+      "right_context": "drain",
+      "relation": "BEFORE",
+      "evidence_ids": [
+        "threshold-obs-r1"
+      ],
+      "rationale": "One branch interprets the threshold as earlier."
+    },
+    {
+      "assertion_id": "edge-courtyard-drain",
+      "author_id": "researcher-deepa",
+      "left_context": "courtyard",
+      "right_context": "drain",
+      "relation": "BEFORE",
+      "evidence_ids": [
+        "courtyard-obs-r1"
+      ],
+      "rationale": "Another observation places the courtyard before the drain."
+    },
+    {
+      "assertion_id": "same-threshold-drain",
+      "author_id": "researcher-deepa",
+      "left_context": "threshold",
+      "right_context": "drain",
+      "relation": "SAME_PHASE",
+      "evidence_ids": [
+        "threshold-obs-r1",
+        "drain-obs-r1"
+      ],
+      "rationale": "An alternative interpretation assigns a common phase."
+    },
+    {
+      "assertion_id": "courtyard-threshold-unknown",
+      "author_id": "researcher-deepa",
+      "left_context": "courtyard",
+      "right_context": "threshold",
+      "relation": "UNKNOWN",
+      "evidence_ids": [
+        "threshold-obs-r1",
+        "courtyard-obs-r1"
+      ],
+      "rationale": "The relative order remains open."
+    }
+  ]
+}

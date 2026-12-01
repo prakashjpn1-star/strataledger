@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/prakashjpn1-star/strataledger/refs/heads/main/schemas/alias-merge.schema.json",
+  "title": "StrataLedger alias-merge",
+  "description": "Reviewed canonicalisation request, which retains both original find records.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "temporary_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "canonical_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "expected_source_revision": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)$"
+    },
+    "expected_target_revision": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)$"
+    },
+    "reviewer_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "reason": {
+      "type": "string",
+      "maxLength": 1000000
+    }
+  },
+  "required": [
+    "temporary_id",
+    "canonical_id",
+    "expected_source_revision",
+    "expected_target_revision",
+    "reviewer_id",
+    "reason"
+  ]
+}

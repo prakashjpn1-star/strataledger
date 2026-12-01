@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "branch_revision_id": "field-order-r1",
+  "branch_id": "field-order",
+  "revision": "1",
+  "predecessor_id": null,
+  "evidence_watermark": "10",
+  "decisions": [
+    {
+      "assertion_id": "edge-threshold-drain",
+      "disposition": "ACCEPTED",
+      "reviewer_id": "reviewer-tara",
+      "reason": "Working hypothesis selected for this branch."
+    },
+    {
+      "assertion_id": "edge-courtyard-drain",
+      "disposition": "ACCEPTED",
+      "reviewer_id": "reviewer-tara",
+      "reason": "Field notes support this comparison."
+    },
+    {
+      "assertion_id": "same-threshold-drain",
+      "disposition": "REJECTED",
+      "reviewer_id": "reviewer-tara",
+      "reason": "Alternative remains visible."
+    },
+    {
+      "assertion_id": "courtyard-threshold-unknown",
+      "disposition": "UNRESOLVED",
+      "reviewer_id": "reviewer-tara",
+      "reason": "No agreed order."
+    }
+  ]
+}

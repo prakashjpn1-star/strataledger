@@ -1,0 +1,23 @@
+{
+  "kind": "HAND_DERIVED_EXPECTATION",
+  "branch_revision_id": "field-order-r2",
+  "status": "CONTRADICTORY",
+  "phase_groups": [
+    [
+      "courtyard"
+    ],
+    [
+      "drain",
+      "threshold"
+    ]
+  ],
+  "before_pairs": [],
+  "incomparable_pairs": [],
+  "explanation_ids": [
+    "same-threshold-drain",
+    "edge-threshold-drain"
+  ],
+  "unresolved_ids": [
+    "courtyard-threshold-unknown"
+  ]
+}
